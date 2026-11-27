@@ -1,47 +1,47 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[T1]{fontenc}
-\usepackage[spanish,es-noshorthands]{babel}
+\usepackage[english]{babel}
 \usepackage{amsmath,amsthm,amssymb}
-\newtheorem{proposicion}{Proposición}
+\newtheorem{proposition}{Proposition}
 \newcommand{\Q}{\mathbb Q}
 \newcommand{\F}{\mathbb F}
-\title{Irreducibilidad de los polinomios de división asociados a los restos de \(m=29\)}
-\author{Shlomo Rahamim, iniciativa y dirección\\
-Con ChatGPT 6.2 Sol (Codex), desarrollo y cómputo}
+\title{Irreducibility of the Division Polynomials Associated with the Remaining Cofactors for \(m=29\)}
+\author{Shlomo Rahamim, project initiation and direction\\
+With ChatGPT 6.2 Sol (Codex), mathematical development and computation}
 \date{}
 \begin{document}
 \maketitle
 
-Sea \(E:Y^2=X(X+2)(X+16)\), con \(R=(2,12)\) y
-\(\tau=(0,0)\), y escribamos \(C_a,C_H\) para los dos cofactores
-que se definen en \texttt{datos-descenso-m29.tex}. El punto fijo para el
-primer cofactor es \(R+\tau=(16,-96)\). Para el segundo
-usamos \(P=(-18,-24i)\). El auditor verifica las divisibilidades
-de enteros
+Let \(E:Y^2=X(X+2)(X+16)\), with \(R=(2,12)\) and
+\(\tau=(0,0)\), and write \(C_a,C_H\) for the two cofactors
+defined in \texttt{datos-descenso-m29.tex}. The fixed point for the
+first cofactor is \(R+\tau=(16,-96)\). For the second
+we use \(P=(-18,-24i)\). The verification script checks the integer
+divisibilities
 \[
  C_a\mid\psi_{29}(16),\qquad
  C_H\mid F(2),\qquad
  F(X)=\phi_{29}(X)+18\psi_{29}(X)^2,
 \]
-donde \(X([29]Q)=\phi_{29}(X(Q))/\psi_{29}(X(Q))^2\).
-Evalúa las recurrencias de división en los puntos enteros
-\((16,-96)\) y \((2,12)\).
+where \(X([29]Q)=\phi_{29}(X(Q))/\psi_{29}(X(Q))^2\).
+It evaluates the division recurrences at the integral points
+\((16,-96)\) and \((2,12)\).
 
-\begin{proposicion}
-Los polinomios \(\psi_{29}(X)\) y \(F(X)\), de grados
-\(420\) y \(841\), son irreducibles sobre
+\begin{proposition}
+The polynomials \(\psi_{29}(X)\) and \(F(X)\), of degrees
+\(420\) and \(841\), are irreducible over
 \[
  K=\Q(\zeta_{16},\sqrt7,\sqrt{1+i}).
 \]
-En particular, los polinomios de división que producen los
-dos cofactores no dan una descomposición por factores sobre
-\(\Q\) ni sobre los campos auxiliares contenidos en \(K\).
-\end{proposicion}
+In particular, the division polynomials whose evaluated values are
+divisible by the two cofactors admit no nontrivial factorization over
+\(\Q\) or over any of the auxiliary fields contained in \(K\).
+\end{proposition}
 
 \begin{proof}
-Los primos \(2689\) y \(8369\) se parten completamente en
-\(K\). Ambos son uno módulo dieciséis y tienen las siguientes
-raíces certificadas.
+The primes \(2689\) and \(8369\) split completely in
+\(K\). Both are congruent to one modulo sixteen, and the
+following roots are certified in their residue fields.
 \[
 \begin{array}{c|rrr}
 q&i&\sqrt7&\sqrt{1+i}\\\hline
@@ -49,68 +49,68 @@ q&i&\sqrt7&\sqrt{1+i}\\\hline
 8369&666&3052&621
 \end{array}
 \]
-La raíz de \(1-i\) también existe en cada cuerpo residual,
-pues se obtiene dividiendo una raíz de \(2\) por la de \(1+i\).
-Ambos primos son de buena reducción para \(E\) y distintos de
-\(29\). La reducción identifica los puntos geométricos de
-29-torsión, así como la fibra geométrica de \([29]\) sobre
-\(P\), con sus correspondientes puntos en característica
-residual. En este último caso se usa que \([29]\) es finito
-y étale en el modelo de buena reducción.
+A square root of \(1-i\) also exists in each residue field,
+obtained by dividing a square root of \(2\) by the given square root of \(1+i\).
+Both primes are primes of good reduction for \(E\) and differ from
+\(29\). Reduction identifies the geometric points of
+\(29\)-torsion and the geometric fiber of \([29]\) above
+\(P\) with the corresponding points in the residue
+characteristic. For the fiber, this follows because \([29]\) is finite
+and étale on the model of good reduction.
 
-En \(q=2689\), el conteo da \(\#E(\F_q)=2736\) y traza
-\(-46\). El polinomio característico de Frobenius en
-\(E[29]\) es \(Z^2+46Z+2689\) módulo \(29\). Su
-discriminante es \(2\), no cuadrado en \(\F_{29}\).
-Para una raíz \(z\) en \(\F_{29^2}\), las potencias
-\(z^{840/\ell}\) en la base \(1,z\) para \(\ell=2,3,5,7\)
-son, respectivamente,
+At \(q=2689\), the point count gives \(\#E(\F_q)=2736\) and trace
+\(-46\). The characteristic polynomial of Frobenius on
+\(E[29]\) is \(Z^2+46Z+2689\) modulo \(29\). Its
+discriminant is \(2\), a nonsquare in \(\F_{29}\).
+For a root \(z\) in \(\F_{29^2}\), the powers
+\(z^{840/\ell}\) in the basis \(1,z\) for \(\ell=2,3,5,7\)
+are, respectively,
 \[
  (28,0),\ (12,10),\ (18,24),\ (7,0).
 \]
-Por tanto \(z\) tiene orden \(840\). El Frobenius actúa
-transitivamente sobre los \(840\) vectores no nulos de
-\(E[29]\), y sobre los \(420\) pares de vectores opuestos.
-Estos pares corresponden a las abscisas de las raíces de
-\(\psi_{29}\), lo que prueba su irreducibilidad sobre \(K\).
+Thus \(z\) has order \(840\). Frobenius acts
+transitively on the \(840\) nonzero vectors of
+\(E[29]\) and on the \(420\) pairs of opposite vectors.
+The \(X\)-coordinates of these pairs are the roots of
+\(\psi_{29}\), which proves its irreducibility over \(K\).
 
-Para tratar \(F\), fijamos un origen geométrico en
-\(\mathcal T=[29]^{-1}(P)\), que tiene \(841\) puntos.
-La imagen \(G\) de Galois de \(K\) actúa en forma afín
-sobre el plano vectorial \(V=E[29]\). Su imagen lineal
-contiene el Frobenius de orden \(840\) ya calculado.
-El núcleo de la proyección lineal consta de traslaciones
-por un subgrupo de \(V\) estable por esa imagen. Como el
-Frobenius es transitivo sobre los vectores no nulos, el
-subgrupo es cero o todo \(V\).
+For \(F\), fix a geometric origin in
+\(\mathcal T=[29]^{-1}(P)\), which has \(841\) points.
+The image \(G\) of the absolute Galois group of \(K\) acts by affine
+transformations on the vector space \(V=E[29]\). Its linear image
+contains the Frobenius element of order \(840\) computed above.
+The kernel of the linear projection consists of translations
+by a subgroup of \(V\) stable under that image. Since
+Frobenius acts transitively on nonzero vectors, this
+subgroup is either trivial or all of \(V\).
 
-Si fuera cero, el elemento escalar \(-I\) de la imagen
-lineal tendría un único levantamiento a \(G\), que sería
-central. La aplicación afín con parte lineal \(-I\) tiene
-un único punto fijo en característica \(29\). Por
-centralidad, todo \(G\) fijaría ese punto de \(\mathcal T\).
-Sin embargo, en \(q=8369\) se obtiene
+If the kernel were trivial, the scalar element \(-I\) of the linear
+image would have a unique lift to \(G\), and that lift would be
+central. An affine map with linear part \(-I\) has a
+unique fixed point in characteristic \(29\). By
+centrality, all of \(G\) would fix that point of \(\mathcal T\).
+At \(q=8369\), the calculation gives
 \[
  \#E(\F_q)=8352=29\cdot288,\qquad
  [288]P=(7396,4621)\ne O.
 \]
-Si la reducción de \(P\) fuese \([29]Q\) con
-\(Q\in E(\F_q)\), se tendría \([288]P=[8352]Q=O\).
-El Frobenius de esta plaza no fija ningún punto de
-\(\mathcal T\). Se sigue que el núcleo contiene todas
-las traslaciones y \(G\) es transitivo. La abscisa es
-inyectiva en \(\mathcal T\), porque \(P\ne-P\).
-Además las abscisas de \([29]^{-1}(-P)\) coinciden con
-las de \(\mathcal T\). Son precisamente las raíces
-de \(F\), que es mónico de grado \(841\). Esto prueba
-su irreducibilidad.
+If the reduction of \(P\) were \([29]Q\) for
+\(Q\in E(\F_q)\), then \([288]P=[8352]Q=O\).
+Frobenius at this place fixes no point of
+\(\mathcal T\). Hence the kernel contains all
+translations and \(G\) acts transitively. The \(X\)-coordinate is
+injective on \(\mathcal T\), since \(P\ne-P\).
+The \(X\)-coordinates of \([29]^{-1}(-P)\) also agree with
+those of \(\mathcal T\). These are precisely the roots
+of \(F\), which is monic of degree \(841\). This proves
+its irreducibility.
 \end{proof}
 
-La irreducibilidad se refiere a los polinomios sobre un
-cuerpo de números. Los enteros obtenidos por evaluación
-pueden tener factores y los dos cofactores siguen compuestos.
-El resultado elimina la vía de factorizar estos polinomios y
-evaluar sus factores. El auditor exacto se reproduce con
+The irreducibility concerns the polynomials over a
+number field. Their integer values may still factor, and
+both cofactors are composite. The result rules out obtaining
+factors of these values by first factoring the corresponding
+polynomials over \(K\). The exact computation can be reproduced with
 \verb|node certificar-irreducibilidad-division-m29.mjs|.
 
 \end{document}

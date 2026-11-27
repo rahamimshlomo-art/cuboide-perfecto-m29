@@ -1,20 +1,20 @@
-# Dos resultados auxiliares sobre el cuboide perfecto, fibra m = 29
+# Two results from the perfect cuboid investigation, fiber m = 29
 
-**Shlomo Rahamim** (`@rahamimshlomo-art`) inició y dirige la investigación. Las derivaciones, la programación, el cómputo y la redacción se realizaron con **ChatGPT 6.2 Sol (Codex)**.
+**Shlomo Rahamim** (`@rahamimshlomo-art`) initiated and leads the investigation. **ChatGPT 6.2 Sol (Codex)** carried out the mathematical derivations, programming, computations, and writing.
 
-## Resultados
+## Results
 
-- Una cuártica explícita de género uno tiene puntos sobre los reales y todos los cuerpos p-ádicos, y carece de puntos racionales. El cálculo de Cassels descarta las cuatro clases que podría tener un punto racional. [Demostración](hasse-en-isogenia-mas-m29.tex) · [Datos y anclas locales del descenso](datos-descenso-m29.tex)
-- Dos polinomios de división, de grados 420 y 841, son irreducibles sobre el campo auxiliar especificado en la prueba. El certificado usa dos reducciones finitas y comprueba que los cofactores enteros dividen las evaluaciones correspondientes. [Demostración](irreducibilidad-division-prima-m29.tex)
+- An explicit genus-one quartic has points over the real numbers and every p-adic field, and has no rational point. The Cassels pairing rules out all four possible classes of a rational point. [Proof](hasse-en-isogenia-mas-m29.tex) · [Descent data and local points](datos-descenso-m29.tex)
+- A division polynomial of degree 420 and an affine division polynomial of degree 841 are irreducible over the number field specified in the proof. The certificate uses two reductions over finite fields and checks that the integer cofactors divide the relevant polynomial values. [Proof](irreducibilidad-division-prima-m29.tex)
 
-El problema del cuboide perfecto y el cierre de la fibra completa siguen abiertos. Estas dos notas documentan resultados demostrados en el curso de la investigación.
+The perfect cuboid problem and the analysis of the full fiber remain open.
 
-## Reproducción
+## Verification
 
-Desde la raíz del repositorio, con Node.js 22 o posterior:
+Run the following from the repository root with Node.js 22 or later.
 
 ```sh
 node certificar-irreducibilidad-division-m29.mjs
 ```
 
-El auditor autocontenido de irreducibilidad usa `BigInt` para comprobar los recuentos de puntos, las potencias de Frobenius y las divisibilidades exactas. El apéndice de Hasse especifica los datos de la curva, el criterio nodal y las anclas locales. Las cuatro evaluaciones de Cassels dan signo negativo.
+The standalone irreducibility verifier uses `BigInt` to check point counts, Frobenius powers, and exact divisibility. The Hasse appendix gives the curve data, the criterion at nodal primes, and the local points used in the descent. All four Cassels pairing evaluations give a negative sign.

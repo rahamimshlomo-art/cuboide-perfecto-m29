@@ -1,245 +1,249 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[T1]{fontenc}
-\usepackage[spanish,es-noshorthands]{babel}
+\usepackage[english]{babel}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[hidelinks]{hyperref}
-\newtheorem{teorema}{Teorema}
+\newtheorem{theorem}{Theorem}
 \newcommand{\Q}{\mathbb Q}
-\title{Datos del descenso y anclas locales en la fibra de norma m=29}
-\author{Shlomo Rahamim, iniciativa y dirección\\
-Con ChatGPT 6.2 Sol (Codex), desarrollo y cómputo}
+\title{Descent Data and Local Points in the Norm Fiber \(m=29\)}
+\author{Shlomo Rahamim, initiative and direction\\
+With ChatGPT 6.2 Sol (Codex), development and computation}
 \date{}
 \begin{document}
 \maketitle
 
-Sea \(S=[n](2,12)+(0,0)\) en \(C_0:Y^2=X(X+2)(X+16)\)
-y escribamos
+Let \(S=[n](2,12)+(0,0)\) on \(C_0:Y^2=X(X+2)(X+16)\)
+and write
 \[
  v=\frac{Y+10X-8}{Y+2X+8}=\frac ab,\quad b>0,\quad (a,b)=1,
  \qquad 8U^2=a^4-18a^2b^2+49b^4.
 \]
-Suponemos \(0<|a|<b\), \(a,b\) impares y \(16\mid(a+b)\).
-Usamos \(P=(b-a)/2,\ J=(b+a)/2,\ H=(3b+a)/2,\ T=(3b-a)/2\).
-Las raíces del cociente elíptico, tras el cambio de abscisa por
-\(b^4\), son \(0,e_+=-4P^3H,e_-=-4J^3T\).
+Assume \(0<|a|<b\), with \(a,b\) odd and \(16\mid(a+b)\).
+Set \(P=(b-a)/2,\ J=(b+a)/2,\ H=(3b+a)/2,\ T=(3b-a)/2\).
+After scaling the abscissa by \(b^4\), the roots of the elliptic
+quotient are \(0,e_+=-4P^3H,e_-=-4J^3T\).
 
-\begin{teorema}
-En toda fibra anterior, la terna
+\begin{theorem}
+For every fiber satisfying these hypotheses, the triple
 \[
  \delta=(d_0,d_+,d_-)=([-HJ],[-aH],[aJ])
 \]
-pertenece al \(2\)-Selmer completo. Las tres cónicas de su
-cubierta tienen puntos racionales construibles sin factorizar.
-\end{teorema}
+belongs to the full \(2\)-Selmer group. Rational points on each
+of the three conics associated with its covering can be constructed
+without integer factorization.
+\end{theorem}
 
-\begin{proof}[Raíces en módulos compuestos]
-El carácter de Kummer \([X+2]\) en \(C_0\) vale \([1]\) en
-\((2,12)\) y \([2]\) en \((0,0)\). Escribimos \(X+2=2s^2\).
-Una plaza impar donde \(X\) tiene polo cumple \(v\equiv1\), ya
-que \(v-1=8(X-2)/(Y+2X+8)\) y el polo de \(Y\) domina al de
-\(X\). Así \(X,Y\) son enteros localmente en las plazas impares
-de \(bH\). La identidad
+\begin{proof}[Roots modulo composite integers]
+The Kummer coordinate \([X+2]\) on \(C_0\) equals \([1]\) at
+\((2,12)\) and \([2]\) at \((0,0)\). Write \(X+2=2s^2\).
+At any odd place where \(X\) has a pole, \(v\equiv1\), since
+\(v-1=8(X-2)/(Y+2X+8)\) and the pole of \(Y\) has higher
+order than that of \(X\). Hence \(X,Y\) are locally integral
+at the odd places dividing \(bH\). The identity
 \[
  (Y+2X+8)(Y-2X-8)=(X-2)(X^2+16X+32)
 \]
-da \(v-1=8(Y-2X-8)/(X^2+16X+32)\). Para cada \(p\mid b\),
-\((v-1)^{-1}\) tiene valuación \(v_p(b)\). Al multiplicar por
-\(8(Y-2X-8)\), que es entero local, se obtiene
-\(X^2+16X+32\equiv0\pmod {p^{v_p(b)}}\). En estas plazas \(X+2\)
-es unidad porque el cuadrático vale cuatro en \(-2\). Por tanto
+gives \(v-1=8(Y-2X-8)/(X^2+16X+32)\). For each \(p\mid b\),
+the valuation of \((v-1)^{-1}\) is \(v_p(b)\). Multiplying
+by the locally integral \(8(Y-2X-8)\) gives
+\(X^2+16X+32\equiv0\pmod {p^{v_p(b)}}\). At these places,
+\(X+2\) is a unit because the quadratic takes the value four
+at \(-2\). Thus
 \[
  \left(\frac{Y}{8s}\right)^2=\frac{X(X+16)}{32}
  \equiv-1\pmod b.
 \]
-Para el mayor divisor impar \(H_o\) de \(H\), las identidades
+For the largest odd divisor \(H_o\) of \(H\), the identities
 \[
  (Y+4X+4)(Y-4X-4)=(X-2)(X^2+4X+8),\qquad
  \frac{v+3}{v-1}=\frac{Y+4X+4}{2(X-2)}
 \]
-dan \((X+2)^2+4\equiv0\pmod {H_o}\), pues \(v-1\)
-es unidad en esas plazas. Se sigue que \(s^4\equiv-1\pmod {H_o}\)
-y \((s+s^{-1})^2\equiv2\pmod {H_o}\).
-En los divisores impares de \(H,T\) el radicando de norma
-especializa a \(-32b^4\), de modo que \((U/(2b^2))^2\equiv-1\).
-En los primos impares de \(b\) la norma implica \((2/p)=1\),
-y en los de \(a\) también, incluyendo \(p=7\) por \((2/7)=1\).
+give \((X+2)^2+4\equiv0\pmod {H_o}\), since \(v-1\) is
+a unit at those places. It follows that \(s^4\equiv-1\pmod {H_o}\)
+and \((s+s^{-1})^2\equiv2\pmod {H_o}\).
+At the odd divisors of \(H,T\), the radicand in the norm equation
+reduces to \(-32b^4\), so \((U/(2b^2))^2\equiv-1\).
+The norm equation gives \((2/p)=1\) at the odd primes dividing
+\(b\) and at those dividing \(a\), with \(p=7\) covered by
+\((2/7)=1\).
 \end{proof}
 
-\begin{proof}[Solubilidad local de la cubierta]
-El producto de las tres clases es cuadrado. Para un primo
-impar con buena reducción, las tres unidades definen una clase
-no ramificada, y la imagen de \(E(\Q_p)/2E(\Q_p)\) es el grupo
-no ramificado en \(H^1(\Q_p,E[2])\). Los demás primos impares
-dividen \(a,b,P,J,H,T\), seis soportes disjuntos en plazas
-impares. Usamos los representantes enteros de \(d_0,d_+,d_-\).
+\begin{proof}[Local solubility of the covering]
+The product of the three classes is a square. At an odd prime
+of good reduction, the three units define an unramified class,
+and the image of \(E(\Q_p)/2E(\Q_p)\) is the unramified
+subgroup of \(H^1(\Q_p,E[2])\). The other odd primes divide
+\(a,b,P,J,H,T\), whose odd prime supports are pairwise disjoint.
+Use the integer representatives of \(d_0,d_+,d_-\).
 
 \begin{itemize}
-\item En \(p\mid P\) tomamos \(x=p^2d_0\). Como
-\(v_p(e_+)\ge3\), las clases de \(x\) y \(x-e_+\) son
-\(d_0\), y \(d_+/d_0=a/J\equiv1\). Además
+\item At \(p\mid P\), take \(x=p^2d_0\). Since
+\(v_p(e_+)\ge3\), the classes of \(x\) and \(x-e_+\) are
+\(d_0\), and \(d_+/d_0=a/J\equiv1\). Also,
 \((-e_-)/d_-=4J^2T/a\equiv4b^2\).
-\item En \(p\mid J\) tomamos \(x=d_0\). Se tiene
-\(v_p(x)<v_p(e_-)\), \(d_-/d_0=-a/H\equiv1\) y
+\item At \(p\mid J\), take \(x=d_0\). Then
+\(v_p(x)<v_p(e_-)\), \(d_-/d_0=-a/H\equiv1\), and
 \((-e_+)/d_+=-4P^3/a\equiv4b^2\).
-\item En \(p\mid H\) tomamos \(x=e_++p^2d_+\). El cociente
-\(e_+/d_0=4P^3/J\equiv-32b^2\) es cuadrado local por las
-raíces de \(-1\) y \(2\). El cociente \((-e_-)/d_-\)
-es \(-4b^2\) en el residuo.
-\item En \(p\mid a\) tomamos también \(x=e_++p^2d_+\).
-Aquí \(e_+/d_0\equiv b^2\) y
-\((e_+-e_-)/d_-=4b^3/J\equiv8b^2\). La norma excluye \(p=3\)
-de este soporte y asegura que \(2\) es cuadrado local.
-\item En \(p\mid b\) todas las coordenadas de \(\delta\)
-son unidades cuadradas, por los caracteres de \(-1\) y \(2\).
-\item En \(p\mid T\) se tiene \(e_+\equiv12b^4\), y las
-clases residuales de \(\delta\) son \([-6],[{-1}],[6]\).
-Tomamos \(x=e_+\lambda\) con \(\lambda\ne0,1\pmod p\),
-\(\chi(\lambda)=\chi(2)\) y \(\chi(\lambda-1)=\chi(3)\).
-El número de \(\lambda\) con un par de signos
-\((\epsilon,\eta)\) es
-\((p-2-\epsilon-\eta-\epsilon\eta)/4\), porque
-\(\chi(-1)=1\) y las sumas de \(\chi(\lambda)\),
-\(\chi(\lambda-1)\), \(\chi(\lambda(\lambda-1))\)
-fuera de \(0,1\) valen \(-1\). El resultado es positivo
-para \(p\ge13\). Para \(p=5\) sirve \(\lambda=3\).
+\item At \(p\mid H\), take \(x=e_++p^2d_+\). The ratio
+\(e_+/d_0=4P^3/J\equiv-32b^2\) is a local square because
+\(-1\) and \(2\) have local square roots. The ratio
+\((-e_-)/d_-\) reduces to \(-4b^2\).
+\item At \(p\mid a\), also take \(x=e_++p^2d_+\).
+Here \(e_+/d_0\equiv b^2\) and
+\((e_+-e_-)/d_-=4b^3/J\equiv8b^2\). The norm equation
+excludes \(p=3\) from this support and ensures that \(2\)
+is a local square.
+\item At \(p\mid b\), all coordinates of \(\delta\) are
+unit squares, by the quadratic characters of \(-1\) and \(2\).
+\item At \(p\mid T\), we have \(e_+\equiv12b^4\), and the
+residual classes of \(\delta\) are \([-6],[{-1}],[6]\).
+Take \(x=e_+\lambda\) with \(\lambda\ne0,1\pmod p\),
+\(\chi(\lambda)=\chi(2)\), and \(\chi(\lambda-1)=\chi(3)\).
+The number of \(\lambda\) with a given pair of signs
+\((\epsilon,\eta)\) is
+\((p-2-\epsilon-\eta-\epsilon\eta)/4\), since
+\(\chi(-1)=1\) and the sums of \(\chi(\lambda)\),
+\(\chi(\lambda-1)\), and \(\chi(\lambda(\lambda-1))\)
+over \(\lambda\ne0,1\) each equal \(-1\). This count is
+positive for \(p\ge13\). For \(p=5\), take \(\lambda=3\).
 \end{itemize}
 
-En \(2\), \(P\equiv H\equiv b\pmod 8\), \(8\mid J\) y
-\(v_2(T)=1\). Las profundidades de las dos raíces no nulas
-son dos y al menos doce. Los elementos \(-e_+\), \(d_+\)
-y \(d_-/d_0\) son cuadrados locales. Tomamos
-\(x=d_0 2^{2j}\) de valuación cinco o seis según la paridad
-de \(v_2(d_0)\). Las diferencias de valuación de al menos tres
-con ambas raíces dan las tres clases deseadas. En \(\mathbb R\)
-tomamos \(x\) entre las raíces negativas \(e_+,e_-\). Sus
-signos son los de \(\delta\) porque \(e_+-e_-=4ab^3\).
+At \(2\), \(P\equiv H\equiv b\pmod 8\), \(8\mid J\), and
+\(v_2(T)=1\). The two nonzero roots have valuations two and at
+least twelve. The elements \(-e_+\), \(d_+\), and
+\(d_-/d_0\) are local squares. Choose \(x=d_0 2^{2j}\)
+with valuation five or six according to the parity of \(v_2(d_0)\).
+The valuation of \(x\) differs from that of each nonzero root
+by at least three, giving the three desired classes. Over
+\(\mathbb R\), take \(x\) between the negative roots
+\(e_+,e_-\). The signs agree with \(\delta\) because
+\(e_+-e_-=4ab^3\).
 \end{proof}
 
-\begin{proof}[Puntos en las tres cónicas]
-El máximo común divisor gaussiano de \(N_o\) y \(\rho+i\)
-tiene norma \(N_o\) si \(N_o\) es impar y
-\(\rho^2\equiv-1\pmod {N_o}\). En efecto, cada primo impar
-\(p^j\parallel N_o\) se parte y exactamente uno de los dos
-factores gaussianos a exponente \(j\) divide \(\rho+i\).
-Para \(N\) par se multiplica por \((1+i)^{v_2(N)}\).
-Por las raíces anteriores obtenemos normas gaussianas
-\(H,T,b\). Para \(N=T,b\), elegimos \(c,d\in\Q\) con
-\(c^2+d^2=H/N\) dividiendo los respectivos números gaussianos.
-Si \(c=H/N\) se cambia el signo de ambos. El producto
-\((c+id)(x+iy)=1+iy\) se cumple para
+\begin{proof}[Points on the three conics]
+The Gaussian greatest common divisor of \(N_o\) and \(\rho+i\)
+has norm \(N_o\) when \(N_o\) is odd and
+\(\rho^2\equiv-1\pmod {N_o}\). Indeed, for each odd prime power
+\(p^j\parallel N_o\), the prime splits and exactly one of its
+two Gaussian prime factors, raised to the power \(j\), divides
+\(\rho+i\). For even \(N\), multiply by \((1+i)^{v_2(N)}\).
+The roots above give Gaussian integers with norms \(H,T,b\).
+For \(N=T,b\), divide the corresponding Gaussian integers to
+obtain \(c,d\in\Q\) with \(c^2+d^2=H/N\). If \(c=H/N\),
+reverse the signs of both \(c\) and \(d\). The identity
+\((c+id)(x+iy)=1+iy\) holds for
 \[
  x=\frac{1-c}{c-H/N},\qquad y=\frac{d}{c-H/N}.
 \]
-Al tomar normas sale \(Hx^2+(H-N)y^2=N\). Para \(N=T\),
-la escala por \(2J\) da un punto en \(H z_0^2+a z_-^2=4J^2T\).
-Para \(N=b\), la escala por \(2b\) da un punto en
-\(H z_+^2+J z_-^2=4b^3\). La tercera ecuación
-\(J z_0^2-a z_+^2=4P^3\) tiene \((z_0,z_+)=(-2P,2P)\).
-Son las tres cónicas usadas al preparar el emparejamiento
-de Cassels. Cada cónica se considera por separado.
+Taking norms gives \(Hx^2+(H-N)y^2=N\). For \(N=T\),
+scaling by \(2J\) gives a point on \(H z_0^2+a z_-^2=4J^2T\).
+For \(N=b\), scaling by \(2b\) gives a point on
+\(H z_+^2+J z_-^2=4b^3\). The point \((z_0,z_+)=(-2P,2P)\)
+lies on the third conic, \(J z_0^2-a z_+^2=4P^3\).
+The Cassels pairing uses the point on each conic separately.
 \end{proof}
 
-\section*{Cálculo exacto en la fibra}
-Para reproducir los datos se toma \(n=15\) en la curva base, de
-donde \(m=2n-1=29\). Se define
+\section*{Exact Computation in the Fiber}
+To reproduce the data, take \(n=15\) on the base curve, giving
+\(m=2n-1=29\). Define
 \[
  C_a=\frac{a}{2753\cdot2429551\cdot2905182703},\qquad
  C_H=\frac{H}{593\cdot212186694108001309577}.
 \]
-Las 57 plazas certificadas son las que dividen
-\(2abPJHT\) y son coprimas con \(C_aC_H\).
-En las fórmulas siguientes \(d_i\) son los representantes de
-\(\delta\); si cambia el representante por un cuadrado se reescala
-la coordenada correspondiente.
+The 57 certified finite places are the primes dividing
+\(2abPJHT\) that are coprime to \(C_aC_H\).
+In the following formulas, the \(d_i\) are the representatives
+of \(\delta\). Changing a representative by a square rescales
+the corresponding coordinate.
 
-\section*{Tangentes y módulos residuales}
-Las tres cónicas de la cubierta \(D_\delta\) tienen puntos
-racionales explícitos. Usamos sus tangentes primitivas
-\(L_0,L_+,L_-\), cada una en las tres coordenadas de la
-cónica correspondiente. Por la fórmula de Cassels
-\cite{cassels,fisher}, para una clase \(k=(k_0,k_+,k_-)\)
-del \(2\)-Selmer se evalúa
+\section*{Tangents and Composite Moduli}
+The three conics of the covering \(D_\delta\) have explicit
+rational points. Use their primitive tangent forms
+\(L_0,L_+,L_-\), each expressed in the three coordinates of its
+conic. Cassels's formula \cite{cassels,fisher} gives the pairing
+with a \(2\)-Selmer class \(k=(k_0,k_+,k_-)\) as
 \[
  \langle\delta,k\rangle=\prod_p\prod_{i=0,+,-}(L_i(Q_p),k_i)_p,
  \qquad Q_p\in D_\delta(\Q_p).
 \]
-El símbolo toma valor \(+1\) si \(k\) viene de un punto racional
-del cociente. La escala racional de cada \(L_i\) puede cambiarse
-por reciprocidad de Hilbert.
+The pairing equals \(+1\) if \(k\) comes from a rational point
+of the quotient. Hilbert reciprocity allows each \(L_i\) to be
+rescaled by a nonzero rational constant.
 
-En los primos impares buenos, cada cónica diagonal tiene
-modelo liso. La proyección de un punto primitivo de
-\(D_\delta(\Q_p)\) a las tres coordenadas de cada cónica
-es primitiva, por las ecuaciones de la cubierta con
-coeficientes unidad. La tangente primitiva corta a la cónica
-en el doble de su punto base. Si su valor en la proyección
-tiene valuación positiva, ésta es par. En efecto, se puede
-completar el punto base isotrópico a un par hiperbólico sobre
-\(\mathbb Z_p\). En esas coordenadas la ecuación tiene forma
-\(2u xy+wz^2=0\) con \(u,w\) unidades, y la tangente es \(y=0\).
-Si \(y\) se anula en el residuo, \(x\) es unidad y
-\(\nu_p(y)=2\nu_p(z)\). Como \(k_i\) es no ramificada,
-su símbolo de Hilbert es trivial. Los únicos primos
-impares a evaluar son los de \(abPJHT\).
+At odd primes of good reduction, each diagonal conic has a
+smooth model. The projection of a primitive point of
+\(D_\delta(\Q_p)\) onto the three coordinates of each conic
+is primitive, since the covering equations have unit coefficients.
+The primitive tangent cuts out twice the point of tangency. If
+its value at the projected point has positive valuation, that
+valuation is even. Indeed, the isotropic vector at the point
+of tangency extends to a hyperbolic pair over \(\mathbb Z_p\).
+In those coordinates, the equation is \(2u xy+wz^2=0\), with
+\(u,w\) units, and the tangent is \(y=0\). If \(y\) vanishes
+in the residue field, then \(x\) is a unit and
+\(\nu_p(y)=2\nu_p(z)\). Since \(k_i\) is unramified, the
+Hilbert symbol is trivial. Only odd primes dividing \(abPJHT\)
+need to be evaluated.
 
 \smallskip
-\noindent\textbf{Levantamientos simultáneos.}
-Para \(R=C_a,C_H\) elegimos la abscisa \(x_R=e_++R^2d_+\).
-Con coordenada homogénea \(t=1\), podemos tomar \(z_+=R\)
-y necesitamos raíces de
+\noindent\textbf{Simultaneous lifting.}
+For \(R=C_a,C_H\), choose the abscissa \(x_R=e_++R^2d_+\).
+With homogeneous coordinate \(t=1\), take \(z_+=R\).
+The remaining coordinates require square roots of the following
+quantities.
 \[
  z_0^2=\frac{4P^3+R^2a}{J},\qquad
  z_-^2=\frac{4b^3-R^2H}{J}.
 \]
-Las fracciones son unidades en los primos de \(R\). Para
-\(R=C_a\) las raíces iniciales en \(\mathbb Z/R\mathbb Z\)
-son \((b,2b\sqrt2)\), con \(\sqrt2=4U/(7b^2)\).
-Para \(R=C_H\) usamos \((4bi\sqrt2,2bi)\), con las raíces
-modulares del teorema de la clase uniforme. Se aplica la
-corrección de Newton
+Both fractions are units at the primes dividing \(R\).
+For \(R=C_a\), the initial roots in \(\mathbb Z/R\mathbb Z\)
+are \((b,2b\sqrt2)\), with \(\sqrt2=4U/(7b^2)\).
+For \(R=C_H\), use \((4bi\sqrt2,2bi)\) and the modular roots
+constructed in the proof of the theorem above. Apply the Newton
+correction
 \[
  z\longmapsto z+R\left(\frac{q-z^2}{R}\frac{1}{2z}\bmod R\right),
 \]
-para el residuo \(q\) del radicando módulo \(R^2\). El
-denominador \(2z\) es invertible. Para todo primo de \(R\),
-Hensel permite completar estas coordenadas a un punto local
-que coincide con las raíces módulo \(R^2\) en esa plaza.
+where \(q\) is the radicand modulo \(R^2\). The denominator
+\(2z\) is invertible. At every prime dividing \(R\), Hensel's
+lemma gives a local point with these coordinates modulo \(R^2\).
 
-El auditor comprueba que las tres tangentes son unidades
-en \(C_a\). En \(C_H\), \(L_0,L_-\) son unidades y
-\(\nu_p(L_+(Q_p))=\nu_p(C_H)\) en todos \(p\mid C_H\),
-por la comprobación exacta en el módulo compuesto
-\(L_+\equiv C_H w\pmod {C_H^2}\) con
-\(\gcd(w,C_H)=1\). Usamos en adelante \(L_+/C_H\).
-La división global conserva el emparejamiento y hace
-unitarias todas las evaluaciones residuales. Por la fórmula
-impar del símbolo de Hilbert, en un primo de \(C_a\) la
-contribución de un primo activo es el carácter del producto
-de las tangentes \(+, -\), y en \(C_H\) el de \(0,+\).
-En cada cofactor se multiplican los símbolos sobre el producto
-de sus primos en los que \(k_+\) tiene valuación impar. Este
-producto de símbolos de Legendre se evalúa como un símbolo de
-Jacobi, sin conocer la factorización. Esta normalización se usa para los cuatro valores
-de Cassels de la cuártica.
+Exact arithmetic verifies that all three tangent evaluations
+are units at the primes dividing \(C_a\). At the primes
+dividing \(C_H\), the evaluations of \(L_0,L_-\) are units and
+\(\nu_p(L_+(Q_p))=\nu_p(C_H)\). The computation verifies
+\(L_+\equiv C_H w\pmod {C_H^2}\) with \(\gcd(w,C_H)=1\)
+over the composite modulus. Replace \(L_+\) by \(L_+/C_H\).
+This global rescaling preserves the pairing and makes every
+residual tangent evaluation a unit. By the formula for the
+Hilbert symbol at odd primes, the contribution at a prime of
+\(C_a\) where \(k_+\) has odd valuation is the quadratic
+character of the product of tangents \(+, -\). For \(C_H\),
+it is the character of the product of tangents \(0,+\).
+For each cofactor, the product of Legendre symbols over the
+primes where \(k_+\) has odd valuation is a Jacobi symbol whose
+denominator is the product of those primes. It can be evaluated
+without factoring that denominator. The four Cassels values
+for the quartic use this normalization.
 
 
-\paragraph{Regla nodal en primos impares.}
-En un primo impar de mala reducción dos raíces colisionan.
-Sus dos coordenadas de Kummer tienen la misma paridad de
-valuación \(s\), y la coordenada separada es unitaria.
-Si el nodo es partido, su carácter es cuadrado; si no es
-partido y la profundidad es impar, su carácter es
-\((-1)^s\). Si no es partido y la profundidad es par,
-se exige \(s=0\). Para verificar las reglas, un punto
-fuera del nodo tiene diferencias colisionantes de igual
-clase. Dentro del nodo el carácter de la diferencia
-separada es el de la separación. En el caso no partido
-las dos valuaciones colisionantes no pueden ser ambas
-menores que la profundidad; la igualdad de paridades
-fuerza la paridad de la profundidad.
-Cada regla deja cuatro clases, que es el orden de
-\(E(\Q_p)/2E(\Q_p)\) porque la 2-torsión es racional y
-multiplicar por dos es invertible en el grupo formal.
+\paragraph{Nodal criterion at odd primes.}
+At an odd prime of bad reduction, two roots collide. Their
+Kummer coordinates have the same valuation parity \(s\),
+and the separated coordinate is a unit. At a split node, the
+separated coordinate is a square. At a nonsplit node of odd
+depth, its quadratic character is \((-1)^s\). At a nonsplit
+node of even depth, \(s=0\). For a point reducing away from
+the node, the two differences associated with the colliding
+roots have the same square class. At a point reducing to the
+node, the character of the separated coordinate is the
+character of the difference between the separated root and
+the node. In the nonsplit case, the valuations of both
+colliding coordinates cannot be less than the depth. Their
+common parity is then the parity of the depth.
+Each rule leaves four classes. This is the order of
+\(E(\Q_p)/2E(\Q_p)\) because the 2-torsion is rational and
+multiplication by two is invertible in the formal group.
 
 \begin{thebibliography}{9}
 \bibitem{cassels} J. W. S. Cassels, \emph{Second descents for
