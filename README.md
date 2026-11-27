@@ -14,7 +14,10 @@ The perfect cuboid problem and the analysis of the full fiber remain open.
 Run the following from the repository root with Node.js 22 or later.
 
 ```sh
+node certificar-hasse-isogenia-mas-m29.mjs
 node certificar-irreducibilidad-division-m29.mjs
 ```
 
-The standalone irreducibility verifier uses `BigInt` to check point counts, Frobenius powers, and exact divisibility. The Hasse appendix gives the curve data, the criterion at nodal primes, and the local points used in the descent. All four Cassels pairing evaluations give a negative sign.
+The Hasse verifier checks the descent calculation, including the binary matrix of rank 25 and the four possible rational lift classes. Its output includes `"casselsBits":[1,1,1,1]`, which records a negative Cassels pairing sign in each class. Add `--details` to print the quartic coefficients and the scalar basis. The accompanying JavaScript modules and JSON files supply exact arithmetic and factorization data. The Hasse appendix gives the curve data, the criterion at nodal primes, and the local points used in the descent.
+
+The standalone irreducibility verifier uses `BigInt` to check point counts, Frobenius powers, and exact divisibility. Both verifiers run with Node.js and the files in this repository.
