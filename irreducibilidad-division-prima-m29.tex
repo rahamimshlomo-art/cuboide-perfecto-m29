@@ -1,0 +1,116 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-noshorthands]{babel}
+\usepackage{amsmath,amsthm,amssymb}
+\newtheorem{proposicion}{Proposición}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\title{Irreducibilidad de los polinomios de división asociados a los restos de \(m=29\)}
+\author{Shlomo Rahamim, iniciativa y dirección\\
+Con ChatGPT 6.2 Sol (Codex), desarrollo y cómputo}
+\date{}
+\begin{document}
+\maketitle
+
+Sea \(E:Y^2=X(X+2)(X+16)\), con \(R=(2,12)\) y
+\(\tau=(0,0)\), y escribamos \(C_a,C_H\) para los dos cofactores
+que se definen en \texttt{datos-descenso-m29.tex}. El punto fijo para el
+primer cofactor es \(R+\tau=(16,-96)\). Para el segundo
+usamos \(P=(-18,-24i)\). El auditor verifica las divisibilidades
+de enteros
+\[
+ C_a\mid\psi_{29}(16),\qquad
+ C_H\mid F(2),\qquad
+ F(X)=\phi_{29}(X)+18\psi_{29}(X)^2,
+\]
+donde \(X([29]Q)=\phi_{29}(X(Q))/\psi_{29}(X(Q))^2\).
+Evalúa las recurrencias de división en los puntos enteros
+\((16,-96)\) y \((2,12)\).
+
+\begin{proposicion}
+Los polinomios \(\psi_{29}(X)\) y \(F(X)\), de grados
+\(420\) y \(841\), son irreducibles sobre
+\[
+ K=\Q(\zeta_{16},\sqrt7,\sqrt{1+i}).
+\]
+En particular, los polinomios de división que producen los
+dos cofactores no dan una descomposición por factores sobre
+\(\Q\) ni sobre los campos auxiliares contenidos en \(K\).
+\end{proposicion}
+
+\begin{proof}
+Los primos \(2689\) y \(8369\) se parten completamente en
+\(K\). Ambos son uno módulo dieciséis y tienen las siguientes
+raíces certificadas.
+\[
+\begin{array}{c|rrr}
+q&i&\sqrt7&\sqrt{1+i}\\\hline
+2689&1142&1028&190\\
+8369&666&3052&621
+\end{array}
+\]
+La raíz de \(1-i\) también existe en cada cuerpo residual,
+pues se obtiene dividiendo una raíz de \(2\) por la de \(1+i\).
+Ambos primos son de buena reducción para \(E\) y distintos de
+\(29\). La reducción identifica los puntos geométricos de
+29-torsión, así como la fibra geométrica de \([29]\) sobre
+\(P\), con sus correspondientes puntos en característica
+residual. En este último caso se usa que \([29]\) es finito
+y étale en el modelo de buena reducción.
+
+En \(q=2689\), el conteo da \(\#E(\F_q)=2736\) y traza
+\(-46\). El polinomio característico de Frobenius en
+\(E[29]\) es \(Z^2+46Z+2689\) módulo \(29\). Su
+discriminante es \(2\), no cuadrado en \(\F_{29}\).
+Para una raíz \(z\) en \(\F_{29^2}\), las potencias
+\(z^{840/\ell}\) en la base \(1,z\) para \(\ell=2,3,5,7\)
+son, respectivamente,
+\[
+ (28,0),\ (12,10),\ (18,24),\ (7,0).
+\]
+Por tanto \(z\) tiene orden \(840\). El Frobenius actúa
+transitivamente sobre los \(840\) vectores no nulos de
+\(E[29]\), y sobre los \(420\) pares de vectores opuestos.
+Estos pares corresponden a las abscisas de las raíces de
+\(\psi_{29}\), lo que prueba su irreducibilidad sobre \(K\).
+
+Para tratar \(F\), fijamos un origen geométrico en
+\(\mathcal T=[29]^{-1}(P)\), que tiene \(841\) puntos.
+La imagen \(G\) de Galois de \(K\) actúa en forma afín
+sobre el plano vectorial \(V=E[29]\). Su imagen lineal
+contiene el Frobenius de orden \(840\) ya calculado.
+El núcleo de la proyección lineal consta de traslaciones
+por un subgrupo de \(V\) estable por esa imagen. Como el
+Frobenius es transitivo sobre los vectores no nulos, el
+subgrupo es cero o todo \(V\).
+
+Si fuera cero, el elemento escalar \(-I\) de la imagen
+lineal tendría un único levantamiento a \(G\), que sería
+central. La aplicación afín con parte lineal \(-I\) tiene
+un único punto fijo en característica \(29\). Por
+centralidad, todo \(G\) fijaría ese punto de \(\mathcal T\).
+Sin embargo, en \(q=8369\) se obtiene
+\[
+ \#E(\F_q)=8352=29\cdot288,\qquad
+ [288]P=(7396,4621)\ne O.
+\]
+Si la reducción de \(P\) fuese \([29]Q\) con
+\(Q\in E(\F_q)\), se tendría \([288]P=[8352]Q=O\).
+El Frobenius de esta plaza no fija ningún punto de
+\(\mathcal T\). Se sigue que el núcleo contiene todas
+las traslaciones y \(G\) es transitivo. La abscisa es
+inyectiva en \(\mathcal T\), porque \(P\ne-P\).
+Además las abscisas de \([29]^{-1}(-P)\) coinciden con
+las de \(\mathcal T\). Son precisamente las raíces
+de \(F\), que es mónico de grado \(841\). Esto prueba
+su irreducibilidad.
+\end{proof}
+
+La irreducibilidad se refiere a los polinomios sobre un
+cuerpo de números. Los enteros obtenidos por evaluación
+pueden tener factores y los dos cofactores siguen compuestos.
+El resultado elimina la vía de factorizar estos polinomios y
+evaluar sus factores. El auditor exacto se reproduce con
+\verb|node certificar-irreducibilidad-division-m29.mjs|.
+
+\end{document}

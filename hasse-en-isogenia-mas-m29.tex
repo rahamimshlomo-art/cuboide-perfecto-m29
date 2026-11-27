@@ -1,0 +1,179 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-noshorthands]{babel}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{teorema}{Teorema}
+\newcommand{\Q}{\mathbb Q}
+\title{Una cuártica que falla el principio de Hasse en la fibra \(m=29\)}
+\author{Shlomo Rahamim, iniciativa y dirección\\
+Con ChatGPT 6.2 Sol (Codex), desarrollo y cómputo}
+\date{}
+\begin{document}
+\maketitle
+
+Sean \(a,b\) los enteros positivos definidos en \texttt{datos-descenso-m29.tex}.
+Escribimos
+\[
+ (P,J,H,T)=((b-a)/2,(b+a)/2,(3b+a)/2,(3b-a)/2).
+\]
+La curva que estudiamos es
+\[
+ E:y^2=x(x-e_+)(x-e_-),\qquad
+ e_+=-4P^3H,\quad e_-=-4J^3T.
+\]
+Sean \(T_+=(e_+,0)\), \(E_+'=E/\langle T_+\rangle\)
+y \(\hat\phi_+:E_+'\to E\) la isogenia dual.
+Sean \(D=78651926941670298173298430765783\) y
+\(\mathfrak D=([D],1,[D])\). Para definir otra terna
+\(\Gamma=([LR],[KL],[KR])\), ponemos
+\begin{align*}
+ K&=2905182703\cdot699277529441,\\
+ L&=7\cdot31\cdot1201\cdot3137\cdot56599\cdot17364708474209
+       \cdot39477121861021818049\cdot593,\\
+ R&=3\cdot103\cdot113\cdot223\cdot479\cdot82529\cdot143977
+       \cdot163409\cdot16061233\cdot29\cdot43866337\\
+  &\hspace{2em}\cdot27283456806489612844563864245524182584520233595085961.
+\end{align*}
+Usamos también \(\delta=([-HJ],[-aH],[aJ])\). El apéndice
+\texttt{datos-descenso-m29.tex}
+contiene su prueba de solubilidad local y la construcción de las
+tangentes para el emparejamiento. Ponemos
+\[
+ s=\Gamma_+=38213490853145545449735670645804473362100688239575040719643067344610129.
+\]
+\[
+ A_+=2e_+-e_-,\quad B_+=e_+(e_+-e_-).
+\]
+
+\begin{teorema}\label{th:hasse}
+La cuártica proyectiva de género uno
+\[
+ C_s:\quad w^2=s u^4+A_+ u^2v^2+(B_+/s)v^4
+\]
+tiene puntos sobre \(\mathbb R\) y sobre todo \(\Q_p\).
+No tiene puntos sobre \(\Q\). En particular aporta una
+clase no trivial a \(\operatorname{Sha}(E_+')[\hat\phi_+]\).
+\end{teorema}
+
+\begin{proof}
+El cambio \(X=x-e_+\) da
+\(Y^2=X(X^2+A_+X+B_+)\). La aplicación de la
+cuártica a la curva elíptica en \(v\ne0\) es
+\[
+ X=s(u/v)^2,\qquad Y=suw/v^3.
+\]
+Sustituir estas expresiones convierte el cúbico en
+\(s^2u^2/v^6\) por el lado derecho de la cuártica.
+Es la cubierta de descenso por \(\hat\phi_+\) de la
+clase \([s]\). Por aritmética exacta, \(B_+/s\in\mathbb Z\)
+y \(B_+/s<0\), pues \(e_-<e_+<0\). En \(u=0\)
+no hay punto racional por el signo. En \(v=0\)
+tampoco hay punto racional porque \(s\) no es cuadrado.
+El género es uno porque \(B_+\ne0\) y
+\(A_+^2-4B_+=e_-^2\ne0\), de modo que el polinomio
+cuártico es separable.
+
+Las 56 plazas impares certificadas verifican que
+\(\Gamma\) es una terna de la imagen local de Kummer.
+Por tanto su segunda coordenada \([s]\) es localmente
+realizable allí. En \(2\) se toma \(x=64\Gamma_0\):
+las raíces no nulas tienen valuaciones \(2\) y \(12\),
+\(-e_+\) es cuadrado local y \(s\equiv1\bmod8\).
+Así \(x-e_+\) es cuadrado local y \(x-e_-\) tiene la
+clase de \(\Gamma_0\), como exige \(\Gamma\). Para el
+lugar real basta tomar \(X>\max(0,-e_+)\), pues \(s>0\).
+En una plaza impar de buena reducción, cualquier clase
+unitaria es una segunda coordenada de la imagen de
+Kummer. Todas las clases usadas allí son unitarias.
+
+Quedan los dos cofactores. En \(p\mid C_a\) la colisión
+es de \(e_+,e_-\). La terna \((1,[s],[s])\) pertenece a
+la imagen local por el criterio nodal, pues tiene paridad
+no ramificada y coordenada aislada cuadrada. En \(p\mid C_H\)
+colisionan \(0,e_+\) y sirve \(([s],[s],1)\). Se puede
+ver también mediante una cónica finita. En el primer caso
+se escogen \(r,v\in\mathbb F_p^\times\) con
+\(r^2-sv^2=e_+\) y se toma \(x=r^2\) en el residuo.
+En el segundo se escogen con \(r^2-sv^2=-e_-\) y se
+toma \(x=sv^2\). Las normas no nulas tienen
+\(p-\chi_p(s)>4\) soluciones afines y a lo sumo cuatro
+están en los ejes. Las tres diferencias son entonces
+unidades con producto cuadrado, por lo que el punto se
+levanta por Hensel en la ordenada. Esto establece la
+solubilidad local de la cuártica sin factorizar los
+cofactores.
+
+Supongamos ahora que hubiera un punto racional. La
+aplicación al cociente daría un punto con \(k_+=[s]\).
+Su terna completa tendría soporte residual vacío,
+pues \(k_+\) es unitario en ambos cofactores y la paridad
+en el par colisionante es común. Por las filas conocidas,
+esa terna está en el espacio generado por la sección
+\(([2],1,[2])\), \(\lambda=([PJ],[bP],[bJ])\),
+\(\Gamma\) y \(\mathfrak D=([D],1,[D])\), de dimensión
+cuatro. En la coordenada \(+\) sobreviven sólo \([bP]\)
+y \([s]\), clases independientes: \(241\) ramifica en
+\(bP\) y no en \(s\), y \(593\) ramifica en \(s\) y
+no en \(bP\). Hay exactamente cuatro ternas con segunda
+coordenada \([s]\), obtenidas multiplicando \(\Gamma\)
+por la sección y \(\mathfrak D\).
+
+Para cada una, la fórmula del emparejamiento con la
+clase de Selmer \(\delta\) da el signo \(-1\).
+El producto local residual es trivial porque las
+tangentes normalizadas de \(\delta\) y las coordenadas
+de esas ternas son unidades en los anclajes de ambos
+cofactores. La contribución de las plazas conocidas consta de los cuatro signos \((-1,-1,-1,-1)\). Dado que aquí se supone un
+punto racional, la terna hipotética pertenecería a
+Selmer y su emparejamiento tendría que ser trivial.
+Esto da la contradicción. La última afirmación sigue
+de la sucesión de Kummer para \(\hat\phi_+\)
+\cite{cassels,fisher}.
+\end{proof}
+
+\paragraph{Dimensión en estos soportes.}
+La parte de \(\operatorname{Sel}_{\hat\phi_+}(E_+')\)
+con soporte residual vacío tiene dimensión dos y base
+\([bP],[s]\). Para calcularla basta proyectar el lema
+nodal. Una coordenada en la raíz aislada tiene que ser
+cuadrada en los nodos partidos. Una coordenada en una
+raíz colisionante no puede tener valuación impar en
+un nodo no partido de profundidad par. Las demás
+posibilidades se realizan mediante otra terna local.
+En \(C_a,C_H\) se aplica el mismo argumento de la
+cuártica. En \(2\) la clase escalar es trivial: si
+\(v_2(x)\le9\), el cociente \((x-e_-)/x\) es cuadrado
+local y la ecuación obliga a que \(x-e_+\) lo sea. Si
+\(v_2(x)\ge10\), entonces \((x-e_+)/4\equiv1\bmod8\).
+Los puntos excepcionales de torsión y el infinito
+se incluyen por continuidad de la aplicación de Kummer.
+Las 27 filas sobre 27 columnas tienen rango 25. También queda
+excluido \([bPs]\) de la imagen racional por las cuatro
+ternas correspondientes, cuyos productos de Cassels
+son igualmente negativos.
+
+Al permitir además la clase completa de cada cofactor,
+se añaden dichas dos direcciones de paridad. Las realiza
+la 2-torsión, con \([PH]\) en \(T_0\) y \([-ab]\) en
+\((e_-,0)\). Por ello la parte del grupo de isogenia
+con soporte vacío o completo en ambos tiene dimensión
+cuatro. Su intersección con la imagen racional tiene
+dimensión a lo sumo tres. El defecto demostrado es de
+dimensión al menos uno. Este cálculo permite soportes
+parciales fuera de la parte examinada y deja abierta
+la realización racional de \([bP]\).
+
+\paragraph{Alcance.}
+La cuártica es una cubierta del cociente elíptico asociado
+a la fibra. El problema del cuboide perfecto sigue abierto.
+
+\begin{thebibliography}{2}
+\bibitem{cassels} J. W. S. Cassels, \emph{Second descents for elliptic curves},
+J. Reine Angew. Math. \textbf{494} (1998), 101--127.
+\url{https://doi.org/10.1515/crll.1998.001}.
+\bibitem{fisher} T. Fisher, \emph{Higher descents on an elliptic curve with a rational
+2-torsion point}, Math. Comp. \textbf{86} (2017), 2493--2517.
+\url{https://arxiv.org/abs/1509.03234}.
+\end{thebibliography}
+\end{document}
