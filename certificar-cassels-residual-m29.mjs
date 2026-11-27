@@ -117,12 +117,16 @@ assert.equal(mod(rootTwoA * rootTwoA - 2n, modulusA), 0n);
 const rootImagH = mod(U * inverse(2n * b * b, modulusH), modulusH);
 assert.equal(mod(rootImagH * rootImagH + 1n, modulusH), 0n);
 assert.equal(mod(rootTwoAtNegativeNode * rootTwoAtNegativeNode - 2n, modulusH), 0n);
-const valuesA = residualTangents({ key: "a", modulus: modulusA, seed0: b, seedMinus: 2n * b * rootTwoA,
+const rawValuesA = residualTangents({ key: "a", modulus: modulusA, seed0: b, seedMinus: 2n * b * rootTwoA,
   roots, cover, tangentCoefficients });
+// L_+ is divided by C_H at every place, including those above C_a.
+const valuesA = rawValuesA.map((value, i) => i === 1
+  ? mod(value * inverse(modulusH, modulusA), modulusA) : value);
 const valuesH = residualTangents({ key: "3b+a", modulus: modulusH,
   seed0: 4n * b * rootImagH * rootTwoAtNegativeNode, seedMinus: 2n * b * rootImagH,
   roots, cover, tangentCoefficients });
 const multiplierA = mod(valuesA[1] * valuesA[2], modulusA);
+const rawMultiplierA = mod(rawValuesA[1] * rawValuesA[2], modulusA);
 const multiplierH = mod(valuesH[0] * valuesH[1], modulusH);
 const { bit: knownBit, samples } = fixedCasselsKnownPlaces(primes, { roots, coverClasses, tangentCoefficients,
   tangentDivisors: [1n, modulusH, 1n] });
@@ -133,7 +137,7 @@ const signAtA = [1, 2].reduce((sum, i) =>
   sum ^ Number(mod(atTwo[i] >> BigInt(valuation(atTwo[i], 2n)), 4n) === 3n), 0);
 
 export const m29Cassels = {
-  knownBit, modulusA, modulusH, multiplierA, multiplierH, signAtA,
+  knownBit, modulusA, modulusH, rawMultiplierA, multiplierA, multiplierH, signAtA,
   knownCharacterPrimesA: oddMultipliers([1, 2]), knownCharacterPrimesH: oddMultipliers([0, 1]),
 };
 
